@@ -9,14 +9,13 @@ function BookForm() {
 
   const [form, setForm] = useState({ ...initialFormState });
 
-  function handleChange(e) {
+  function handleChange(e, name) {
     const value = e.target.value;
-    setForm({ ...form, [e.target.name]: value });
+    setForm({ ...form, [name]: value });
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(form);
     setForm({ ...initialFormState });
   }
 
@@ -33,9 +32,8 @@ function BookForm() {
           type="text"
           id="bookFormTitle"
           placeholder="Enter book title"
-          name="title"
           value={form.title}
-          onChange={handleChange}
+          onChange={(e) => handleChange(e, "title")}
           className="baseInputStyles"
         />
       </div>
@@ -48,7 +46,7 @@ function BookForm() {
           placeholder="Enter book author"
           name="author"
           value={form.author}
-          onChange={handleChange}
+          onChange={(e) => handleChange(e, "author")}
           className="baseInputStyles"
         />
       </div>

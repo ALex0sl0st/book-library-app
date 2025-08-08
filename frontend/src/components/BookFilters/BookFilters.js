@@ -11,8 +11,8 @@ function BookFilters() {
   };
   const [form, setForm] = useState({ ...initialFormState });
 
-  function handleChange(e) {
-    const { name, type, value, checked } = e.target;
+  function handleChange(e, name) {
+    const { type, value, checked } = e.target;
 
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
@@ -32,16 +32,14 @@ function BookFilters() {
           className="baseInputStyles"
           placeholder="Filter by author..."
           type="text"
-          name="authorFilter"
-          onChange={handleChange}
+          onChange={(e) => handleChange(e, "authorFilter")}
           value={form.authorFilter}
         />
         <input
           className="baseInputStyles"
           placeholder="Filter by title..."
           type="text"
-          name="titleFilter"
-          onChange={handleChange}
+          onChange={(e) => handleChange(e, "titleFilter")}
           value={form.titleFilter}
         />
       </div>
@@ -50,9 +48,8 @@ function BookFilters() {
         <label className={styles.favoriteCheckBox}>
           <input
             type="checkbox"
-            name="onlyFavorite"
             checked={form.onlyFavorite}
-            onChange={handleChange}
+            onChange={(e) => handleChange(e, "onlyFavorite")}
           />
           Only Favorite
         </label>
