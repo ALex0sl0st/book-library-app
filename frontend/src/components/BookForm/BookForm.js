@@ -1,13 +1,16 @@
 import styles from "./BookForm.module.css";
 import "../../App.css";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addBook } from "../../redux/books/actionCreators";
 
 import BookActionButton from "./BookActionButton";
 
 function BookForm() {
   const initialFormState = { title: "", author: "" };
-
   const [form, setForm] = useState({ ...initialFormState });
+
+  const dispatch = useDispatch();
 
   function handleChange(e, name) {
     const value = e.target.value;
@@ -16,7 +19,15 @@ function BookForm() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    setForm({ ...initialFormState });
+
+    const { title, author } = form;
+
+    if (title && author) {
+      const book = { title, author };
+
+      dispatch(addBook(book));
+      setForm({ ...initialFormState });
+    }
   }
 
   return (
