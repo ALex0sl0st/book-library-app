@@ -1,0 +1,7 @@
+.bookList {
+  text-align: center;
+}
+
+.bookList > p {
+  font-size: 1.1rem;
+}

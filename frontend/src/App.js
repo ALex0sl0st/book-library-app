@@ -1,9 +1,24 @@
 import "./App.css";
+import BookForm from "./components/BookForm/BookForm";
+import BookFilters from "./components/BookFilters/BookFilters";
+import BookList from "./components/BookList/BookList";
 
 function App() {
   return (
     <div className="app">
-      <h1>React-Redux</h1>
+      <header className="headerApp">
+        <h1>Book library App</h1>
+      </header>
+      <main>
+        <div className="mainAppBlock">
+          <BookForm />
+
+          <div className="right-app-panel">
+            <BookFilters />
+            <BookList />
+          </div>
+        </div>
+      </main>
     </div>
   );
 }
