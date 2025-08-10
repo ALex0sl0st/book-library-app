@@ -7,12 +7,11 @@ const filterSlice = createSlice({
   initialState,
   reducers: {
     setFilterData: (state, action) => {
-      const { name, type, value, checked } = action.payload;
-      return { ...state, [name]: type === "checkbox" ? checked : value };
+      const { name, value } = action.payload;
+      state[name] = value;
     },
-    resetFilter: (state) => {
-      return initialState;
-    },
+
+    resetFilter: () => initialState,
   },
 });
 

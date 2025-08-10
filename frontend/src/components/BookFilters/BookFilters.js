@@ -10,7 +10,8 @@ function BookFilters() {
 
   function handleChange(e, name) {
     const { type, value, checked } = e.target;
-    dispatch(setFilterData({ name, type, value, checked }));
+    const normalized = type === "checkbox" ? checked : value;
+    dispatch(setFilterData({ name, value: normalized }));
   }
 
   function handleSubmit(e) {

@@ -6,15 +6,30 @@ import { reverseCopy } from "../../utils/helpers";
 
 function BookList() {
   const books = useSelector((state) => state.books);
+  const filters = useSelector((state) => state.filter);
+
+  const filteredBooks = books.filter((book) => {
+    const matchesTitle = book.title
+      .toLowerCase()
+      .includes(filters.title.toLowerCase());
+
+    const matchesAuthor = book.author
+      .toLowerCase()
+      .includes(filters.author.toLowerCase());
+
+    const matchesFavorite = filters.onlyFavorite ? book.isFavorite : true;
+
+    return matchesTitle && matchesAuthor && matchesFavorite;
+  });
 
   return (
     <div className={`${styles.bookListBlock} appBlock`}>
       <h2 className="big-h2">BookList</h2>
-      {books.length === 0 ? (
+      {filteredBooks.length === 0 ? (
         <p>No books available</p>
       ) : (
         <ul className={`${styles.bookList}`}>
-          {reverseCopy(books).map((book, index) => (
+          {reverseCopy(filteredBooks).map((book, index) => (
             <Book book={book} index={index} key={book.id} />
           ))}
         </ul>
