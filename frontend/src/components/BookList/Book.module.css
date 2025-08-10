@@ -1,0 +1,10 @@
+.book {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.author {
+  font-weight: bold;
+}

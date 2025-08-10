@@ -1,0 +1,29 @@
+.bookActionsBlock {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.favoriteIcon {
+  cursor: pointer;
+  color: rgb(242, 205, 0);
+  font-size: 1.4rem;
+}
+
+.deleteButton {
+  cursor: pointer;
+  padding: 5px;
+
+  background-color: white;
+  color: red;
+
+  border-radius: 3px;
+  border: 1px solid red;
+
+  transition: box-shadow 0.2s ease;
+}
+
+.deleteButton:hover {
+  /* background-color: rgba(255, 0, 0, 0.2); */
+  box-shadow: 0px 0px 8px rgba(255, 0, 0, 0.5);
+}

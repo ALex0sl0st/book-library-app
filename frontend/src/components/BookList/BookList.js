@@ -1,21 +1,23 @@
-import styles from "./BookList.module.css";
 import "../../App.css";
+import styles from "./BookList.module.css";
 import { useSelector } from "react-redux";
+import Book from "./Book";
+import { reverseCopy } from "../../utils/helpers";
 
 function BookList() {
   const books = useSelector((state) => state.books);
 
   return (
-    <div className={`appBlock ${styles.bookList}`}>
+    <div className={`${styles.bookListBlock} appBlock`}>
       <h2 className="big-h2">BookList</h2>
       {books.length === 0 ? (
         <p>No books available</p>
       ) : (
-        books.map((book, index) => (
-          <h3>
-            {index + 1}. {book.author}-{book.title}
-          </h3>
-        ))
+        <ul className={`${styles.bookList}`}>
+          {reverseCopy(books).map((book, index) => (
+            <Book book={book} index={index} key={book.id} />
+          ))}
+        </ul>
       )}
     </div>
   );

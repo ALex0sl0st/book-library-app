@@ -3,6 +3,7 @@ import "../../App.css";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addBook } from "../../redux/books/actionCreators";
+import { createBook } from "../../utils/createBook";
 
 import BookActionButton from "./BookActionButton";
 
@@ -23,7 +24,7 @@ function BookForm() {
     const { title, author } = form;
 
     if (title && author) {
-      const book = { title, author };
+      const book = createBook(title, author);
 
       dispatch(addBook(book));
       setForm({ ...initialFormState });
