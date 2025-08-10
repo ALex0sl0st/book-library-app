@@ -14,14 +14,8 @@ function BookFilters() {
     dispatch(setFilterData({ name, value: normalized }));
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    dispatch(resetFilter());
-  }
-
   return (
-    <form onSubmit={handleSubmit} className={`appBlock ${styles.bookFilters}`}>
+    <form className={`appBlock ${styles.bookFilters}`}>
       {/* <h2 className="big-h2">BookFilters</h2> */}
 
       <div className={styles.formInputs}>
@@ -50,7 +44,11 @@ function BookFilters() {
           />
           Only Favorite
         </label>
-        <BookActionButton className={styles.resetButton}>
+        <BookActionButton
+          buttonType="button"
+          className={styles.resetButton}
+          onClick={() => dispatch(resetFilter())}
+        >
           Reset Filters
         </BookActionButton>
       </div>
