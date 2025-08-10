@@ -1,26 +1,22 @@
 import styles from "./BookFilters.module.css";
 import "../../App.css";
 import BookActionButton from "../BookForm/BookActionButton";
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { setFilterData, resetFilter } from "../../redux/slices/filterSlice";
 
 function BookFilters() {
-  const initialFormState = {
-    authorFilter: "",
-    titleFilter: "",
-    onlyFavorite: false,
-  };
-  const [form, setForm] = useState({ ...initialFormState });
+  const dispatch = useDispatch();
+  const filterData = useSelector((state) => state.filter);
 
   function handleChange(e, name) {
     const { type, value, checked } = e.target;
-
-    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    dispatch(setFilterData({ name, type, value, checked }));
   }
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    setForm({ ...initialFormState });
+    dispatch(resetFilter());
   }
 
   return (
@@ -32,15 +28,15 @@ function BookFilters() {
           className="baseInputStyles"
           placeholder="Filter by author..."
           type="text"
-          onChange={(e) => handleChange(e, "authorFilter")}
-          value={form.authorFilter}
+          onChange={(e) => handleChange(e, "author")}
+          value={filterData.author}
         />
         <input
           className="baseInputStyles"
           placeholder="Filter by title..."
           type="text"
-          onChange={(e) => handleChange(e, "titleFilter")}
-          value={form.titleFilter}
+          onChange={(e) => handleChange(e, "title")}
+          value={filterData.title}
         />
       </div>
 
@@ -48,7 +44,7 @@ function BookFilters() {
         <label className={styles.favoriteCheckBox}>
           <input
             type="checkbox"
-            checked={form.onlyFavorite}
+            checked={filterData.onlyFavorite}
             onChange={(e) => handleChange(e, "onlyFavorite")}
           />
           Only Favorite
