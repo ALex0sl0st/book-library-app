@@ -1,10 +1,15 @@
 import styles from "./BookActionButton.module.css";
 
-function BookActionButton({ children, onClick = () => {}, className = "" }) {
+function BookActionButton({
+  children,
+  onClick = () => {},
+  className = "",
+  buttonType = "submit",
+}) {
   return (
     <button
       className={`${styles.actionButton} ${className}`}
-      type="submit"
+      type={buttonType}
       onClick={onClick}
     >
       {children}

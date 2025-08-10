@@ -4,14 +4,27 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { addBook } from "../../redux/books/actionCreators";
 import { createBook } from "../../utils/createBook";
+import booksData from "..//..//data/books.json";
+import { getRandomIndex } from "../../utils/mathFunctions";
 
 import BookActionButton from "./BookActionButton";
 
 function BookForm() {
   const initialFormState = { title: "", author: "" };
   const [form, setForm] = useState({ ...initialFormState });
-
   const dispatch = useDispatch();
+
+  const handleAddRandomBook = () => {
+    const randomBookData = booksData[getRandomIndex(booksData.length)];
+    const randomBook = createBook(
+      randomBookData.title,
+      randomBookData.author,
+      false,
+      "random"
+    );
+
+    dispatch(addBook(randomBook));
+  };
 
   function handleChange(e, name) {
     const value = e.target.value;
@@ -65,7 +78,9 @@ function BookForm() {
 
       <div className={styles.bookActions}>
         <BookActionButton>Add Book</BookActionButton>
-        <BookActionButton>Add Random</BookActionButton>
+        <BookActionButton buttonType="button" onClick={handleAddRandomBook}>
+          Add Random
+        </BookActionButton>
         <BookActionButton>Add Random Book via API</BookActionButton>
       </div>
     </form>
