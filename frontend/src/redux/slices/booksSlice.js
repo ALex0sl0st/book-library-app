@@ -1,6 +1,15 @@
-import { createSlice } from "@reduxjs/toolkit";
+import axios from "axios";
+import { createBook } from "../../utils/createBook";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 const initialState = [];
+
+export const fetchBook = createAsyncThunk("books/fetchBook", async () => {
+  const url = "http://localhost:4000/random-book";
+  const { data } = await axios.get(url);
+
+  return data;
+});
 
 const booksSlice = createSlice({
   name: "books",
@@ -23,6 +32,19 @@ const booksSlice = createSlice({
 
       return state.filter((book) => book.id !== id);
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchBook.fulfilled, (state, action) => {
+      const { payload } = action;
+
+      if (payload.title && payload.author) {
+        state.push(createBook(payload.title, payload.author, false, "API"));
+      }
+    });
+
+    builder.addCase(fetchBook.rejected, (state, action) => {
+      console.log(action);
+    });
   },
 });
 

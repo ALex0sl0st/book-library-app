@@ -2,11 +2,10 @@ import styles from "./BookForm.module.css";
 import "../../App.css";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addBook } from "../../redux/slices/booksSlice";
+import { addBook, fetchBook } from "../../redux/slices/booksSlice";
 import { createBook } from "../../utils/createBook";
 import booksData from "..//..//data/books.json";
 import { getRandomIndex } from "../../utils/mathFunctions";
-import axios from "axios";
 
 import BookActionButton from "./BookActionButton";
 
@@ -27,18 +26,22 @@ function BookForm() {
     dispatch(addBook(randomBook));
   };
 
-  const handleAddRandomBookViaAPI = async () => {
-    const url = "http://localhost:4000/random-book";
+  // const thunkFunction = async (dispatch, getState) => {
+  //   const url = "http://localhost:4000/random-book";
 
-    try {
-      const { data } = await axios.get(url);
+  //   try {
+  //     const { data } = await axios.get(url);
 
-      if (data && data.title && data.author) {
-        dispatch(addBook(createBook(data.title, data.author, false, "API")));
-      }
-    } catch (err) {
-      console.log("Error get book via api", err);
-    }
+  //     if (data && data.title && data.author) {
+  //       dispatch(addBook(createBook(data.title, data.author, false, "API")));
+  //     }
+  //   } catch (err) {
+  //     console.log("Error get book via api", err);
+  //   }
+  // };
+
+  const handleAddRandomBookViaAPI = () => {
+    dispatch(fetchBook());
   };
 
   function handleChange(e, name) {
