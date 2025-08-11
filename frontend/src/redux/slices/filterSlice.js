@@ -17,4 +17,6 @@ const filterSlice = createSlice({
 
 export const { setFilterData, resetFilter } = filterSlice.actions;
 
+export const selectFilters = (state) => state.filter;
+
 export default filterSlice.reducer;

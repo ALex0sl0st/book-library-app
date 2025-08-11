@@ -2,11 +2,15 @@ import styles from "./BookFilters.module.css";
 import "../../App.css";
 import BookActionButton from "../BookForm/BookActionButton";
 import { useDispatch, useSelector } from "react-redux";
-import { setFilterData, resetFilter } from "../../redux/slices/filterSlice";
+import {
+  setFilterData,
+  resetFilter,
+  selectFilters,
+} from "../../redux/slices/filterSlice";
 
 function BookFilters() {
   const dispatch = useDispatch();
-  const filterData = useSelector((state) => state.filter);
+  const filterData = useSelector(selectFilters);
 
   function handleChange(e, name) {
     const { type, value, checked } = e.target;

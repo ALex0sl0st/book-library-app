@@ -30,7 +30,15 @@ function BookList() {
       ) : (
         <ul className={`${styles.bookList}`}>
           {reverseCopy(filteredBooks).map((book, index) => (
-            <Book book={book} index={index} key={book.id} />
+            <Book
+              book={book}
+              index={index}
+              key={book.id}
+              filters={{
+                titleFilter: filters.title,
+                authorFilter: filters.author,
+              }}
+            />
           ))}
         </ul>
       )}
