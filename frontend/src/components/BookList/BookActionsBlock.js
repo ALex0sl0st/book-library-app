@@ -2,7 +2,7 @@ import styles from "./BookActionsBlock.module.css";
 import { BsBookmarkStar } from "react-icons/bs";
 import { BsBookmarkStarFill } from "react-icons/bs";
 import { useDispatch } from "react-redux";
-import { toggleFavorite, deleteBook } from "../../redux/books/actionCreators";
+import { toggleFavorite, deleteBook } from "../../redux/slices/booksSlice";
 
 function BookActionsBlock({ isFavorite, id }) {
   const dispatch = useDispatch();

@@ -1,12 +1,14 @@
 import "../../App.css";
 import styles from "./BookList.module.css";
 import { useSelector } from "react-redux";
+import { selectBooks } from "../../redux/slices/booksSlice";
+import { selectFilters } from "../../redux/slices/filterSlice";
 import Book from "./Book";
 import { reverseCopy } from "../../utils/helpers";
 
 function BookList() {
-  const books = useSelector((state) => state.books);
-  const filters = useSelector((state) => state.filter);
+  const books = useSelector(selectBooks);
+  const filters = useSelector(selectFilters);
 
   const filteredBooks = books.filter((book) => {
     const matchesTitle = book.title

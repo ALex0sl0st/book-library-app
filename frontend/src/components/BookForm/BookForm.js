@@ -2,7 +2,7 @@ import styles from "./BookForm.module.css";
 import "../../App.css";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addBook } from "../../redux/books/actionCreators";
+import { addBook } from "../../redux/slices/booksSlice";
 import { createBook } from "../../utils/createBook";
 import booksData from "..//..//data/books.json";
 import { getRandomIndex } from "../../utils/mathFunctions";
