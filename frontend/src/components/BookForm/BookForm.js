@@ -1,19 +1,25 @@
 import styles from "./BookForm.module.css";
 import "../../App.css";
+import { ImSpinner9 } from "react-icons/im";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
-import { addBook, fetchBook } from "../../redux/slices/booksSlice";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addBook,
+  fetchBook,
+  selectIsLoadingViaAPI,
+} from "../../redux/slices/booksSlice";
 import { createBook } from "../../utils/createBook";
 import booksData from "..//..//data/books.json";
 import { getRandomIndex } from "../../utils/mathFunctions";
 import { setError } from "../../redux/slices/errorSlice";
-
 import BookActionButton from "./BookActionButton";
 
 function BookForm() {
   const initialFormState = { title: "", author: "" };
   const [form, setForm] = useState({ ...initialFormState });
   const dispatch = useDispatch();
+
+  const isLoadingViaAPI = useSelector(selectIsLoadingViaAPI);
 
   const handleAddRandomBook = () => {
     const randomBookData = booksData[getRandomIndex(booksData.length)];
@@ -28,7 +34,9 @@ function BookForm() {
   };
 
   const handleAddRandomBookViaAPI = () => {
-    dispatch(fetchBook("http://localhost:4000/random-book"));
+    if (!isLoadingViaAPI) {
+      dispatch(fetchBook("http://localhost:4000/random-book"));
+    }
   };
 
   function handleChange(e, name) {
@@ -95,8 +103,15 @@ function BookForm() {
         <BookActionButton
           buttonType="button"
           onClick={handleAddRandomBookViaAPI}
+          disabled={isLoadingViaAPI}
         >
-          Add Random Book via API
+          {isLoadingViaAPI ? (
+            <>
+              Loading Book... <ImSpinner9 className={styles.spinner} />
+            </>
+          ) : (
+            "Add Random Book via API"
+          )}
         </BookActionButton>
       </div>
     </form>
