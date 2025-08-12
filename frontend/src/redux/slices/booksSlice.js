@@ -1,15 +1,23 @@
 import axios from "axios";
 import { createBook } from "../../utils/createBook";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { setError } from "./errorSlice";
 
 const initialState = [];
 
-export const fetchBook = createAsyncThunk("books/fetchBook", async () => {
-  const url = "http://localhost:4000/random-book";
-  const { data } = await axios.get(url);
-
-  return data;
-});
+export const fetchBook = createAsyncThunk(
+  "books/fetchBook",
+  async (url, { rejectWithValue, dispatch }) => {
+    try {
+      const { data } = await axios.get(url);
+      return data;
+    } catch (error) {
+      const newErrorMessage = "Error with API";
+      dispatch(setError(newErrorMessage));
+      return rejectWithValue(newErrorMessage);
+    }
+  }
+);
 
 const booksSlice = createSlice({
   name: "books",
@@ -40,10 +48,6 @@ const booksSlice = createSlice({
       if (payload.title && payload.author) {
         state.push(createBook(payload.title, payload.author, false, "API"));
       }
-    });
-
-    builder.addCase(fetchBook.rejected, (state, action) => {
-      console.log(action);
     });
   },
 });
