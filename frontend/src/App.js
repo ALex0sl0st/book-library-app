@@ -2,6 +2,7 @@ import "./App.css";
 import BookForm from "./components/BookForm/BookForm";
 import BookFilters from "./components/BookFilters/BookFilters";
 import BookList from "./components/BookList/BookList";
+import Error from "./components/Error/Error";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           </div>
         </div>
       </main>
+      <Error />
     </div>
   );
 }

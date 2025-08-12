@@ -6,6 +6,7 @@ import { addBook, fetchBook } from "../../redux/slices/booksSlice";
 import { createBook } from "../../utils/createBook";
 import booksData from "..//..//data/books.json";
 import { getRandomIndex } from "../../utils/mathFunctions";
+import { setError } from "../../redux/slices/errorSlice";
 
 import BookActionButton from "./BookActionButton";
 
@@ -26,20 +27,6 @@ function BookForm() {
     dispatch(addBook(randomBook));
   };
 
-  // const thunkFunction = async (dispatch, getState) => {
-  //   const url = "http://localhost:4000/random-book";
-
-  //   try {
-  //     const { data } = await axios.get(url);
-
-  //     if (data && data.title && data.author) {
-  //       dispatch(addBook(createBook(data.title, data.author, false, "API")));
-  //     }
-  //   } catch (err) {
-  //     console.log("Error get book via api", err);
-  //   }
-  // };
-
   const handleAddRandomBookViaAPI = () => {
     dispatch(fetchBook());
   };
@@ -59,6 +46,12 @@ function BookForm() {
 
       dispatch(addBook(book));
       setForm({ ...initialFormState });
+    } else {
+      dispatch(
+        setError(
+          `Missed ${title ? "author" : author ? "title" : "title and author"}`
+        )
+      );
     }
   }
 
