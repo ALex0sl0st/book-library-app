@@ -39,3 +39,13 @@
 .favoriteCheckBox input {
   vertical-align: middle;
 }
+
+@media (max-width: 480px) {
+  .bookFilters {
+    flex-direction: column-reverse;
+  }
+
+  .formInputs {
+    max-width: 100%;
+  }
+}

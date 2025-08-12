@@ -14,10 +14,12 @@
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.actionButton:hover {
-  background-color: rgb(15, 103, 255);
-}
-
 .actionButton:active {
   transform: translate(5px, 5px);
+}
+
+@media (hover: hover) {
+  .actionButton:hover {
+    background-color: rgb(15, 103, 255);
+  }
 }

@@ -12,7 +12,9 @@ function App() {
       </header>
       <main>
         <div className="mainAppBlock">
-          <BookForm />
+          <div className="left-app-panel">
+            <BookForm />
+          </div>
 
           <div className="right-app-panel">
             <BookFilters />

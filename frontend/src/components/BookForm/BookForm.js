@@ -64,10 +64,7 @@ function BookForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className={`left-app-panel appBlock ${styles.bookForm}`}
-    >
+    <form onSubmit={handleSubmit} className={`appBlock ${styles.bookForm}`}>
       <h2 className="big-h2">Add a New Book</h2>
 
       <div className={styles.bookFormGroup}>
