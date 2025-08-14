@@ -20,9 +20,7 @@ Added books can be filtered by different criteria.
 
 ### 1. Clone the repository
 
-```bash
-git clone <your-repo-url>
-```
+Clone or download the repository
 
 ### 2. Install dependencies for the frontend
 
